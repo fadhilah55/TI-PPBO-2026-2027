@@ -16,6 +16,11 @@ class Mobil extends Kendaraan {
         super(merek, kecepatanMaks);
         this.jumlahPintu = jumlahPintu;
     }
+    public void tampilkanInfo() {
+        System.out.println("Merek Mobil      : " + merek);         // Mengakses langsung protected
+        System.out.println("Kecepatan Maks   : " + kecepatanMaks + " km/jam"); // Mengakses langsung protected
+        System.out.println("Jumlah Pintu     : " + jumlahPintu);
+    }
 }
 
 class Motor extends Kendaraan{
@@ -24,4 +29,6 @@ class Motor extends Kendaraan{
         super(merek, kecepatanMaks);
         this.jenisMotor = jenisMotor;
     }
+
 }
+
