@@ -6,7 +6,13 @@ public class Pegawai {
     public Pegawai ( String nama, String nip , double gajiPokok ){
         this.nama = nama;
         this.nip = nip;
-        this.gajiPokok = gajiPokok;
+
+        if (gajiPokok < 0) {
+            this.gajiPokok = 0; // Jika negatif, set jadi 0
+            System.out.println("Peringatan: Gaji pokok tidak boleh negatif! Gaji diset menjadi 0.");
+        } else {
+            this.gajiPokok = gajiPokok; // Jika normal/positif, simpan nilainya
+        }
     }
 
     public void tampilkanData () {
