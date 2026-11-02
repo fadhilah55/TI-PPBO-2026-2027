@@ -1,26 +1,20 @@
 public class Main {
     public static void main(String[] args) {
-        // Membuat objek Mobil
-        Mobil mobilSaya = new Mobil();
-        mobilSaya.merek = "Toyota";
-        mobilSaya.kecepatanMaks = 180;
-        mobilSaya.jumlahPintu = 4;
+        // Membuat objek Mobil menggunakan constructor berparameter
+        Mobil mobilKu = new Mobil("Toyota Avanza", 180, 4);
 
-        // Membuat objek Motor
-        Motor motorSaya = new Motor();
-        motorSaya.merek = "Honda";
-        motorSaya.kecepatanMaks = 120;
-        motorSaya.jenisMotor = "Matic";
+        // Membuat objek Motor menggunakan constructor berparameter
+        Motor motorKu = new Motor("Honda Vario", 110, "Matic");
 
-        // Menampilkan informasi Mobil
-        System.out.println("INFORMASI MOBIL ");
-        System.out.println("Merek          : " + mobilSaya.merek);
-        System.out.println("Kecepatan Maks : " + mobilSaya.kecepatanMaks + " km/jam");
-        System.out.println("Jumlah Pintu   : " + mobilSaya.jumlahPintu);
+        // Menampilkan hasil
+        System.out.println(" DATA MOBIL ");
+        System.out.println("Merek       : " + mobilKu.merek);
+        System.out.println("Kecepatan   : " + mobilKu.kecepatanMaks + " km/jam");
+        System.out.println("Jumlah Pintu: " + mobilKu.jumlahPintu);
 
-        System.out.println("\n INFORMASI MOTOR ");
-        System.out.println("Merek          : " + motorSaya.merek);
-        System.out.println("Kecepatan Maks : " + motorSaya.kecepatanMaks + " km/jam");
-        System.out.println("Jenis Motor    : " + motorSaya.jenisMotor);
+        System.out.println("\n DATA MOTOR ");
+        System.out.println("Merek       : " + motorKu.merek);
+        System.out.println("Kecepatan   : " + motorKu.kecepatanMaks + " km/jam");
+        System.out.println("Jenis Motor : " + motorKu.jenisMotor);
     }
 }
