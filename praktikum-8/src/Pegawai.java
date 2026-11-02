@@ -1,7 +1,7 @@
 public class Pegawai {
     protected String nama;
     protected String nip;
-    protected  double gajiPokok;
+    protected double gajiPokok;
 
     public Pegawai ( String nama, String nip , double gajiPokok ){
         this.nama = nama;
