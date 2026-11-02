@@ -1,16 +1,26 @@
 public class Main {
     public static void main(String[] args) {
+        // Membuat objek Mobil
+        Mobil mobilSaya = new Mobil();
+        mobilSaya.merek = "Toyota";
+        mobilSaya.kecepatanMaks = 180;
+        mobilSaya.jumlahPintu = 4;
 
-        Hewan kucingKu = new Kucing("Budi");
-        Hewan anjingKu = new Anjing("Lily");
+        // Membuat objek Motor
+        Motor motorSaya = new Motor();
+        motorSaya.merek = "Honda";
+        motorSaya.kecepatanMaks = 120;
+        motorSaya.jenisMotor = "Matic";
 
-        // Menguji atribut 'nama' dan method 'suara()' yang diwarisi
-        System.out.println("Nama Kucing : " + kucingKu.nama);
-        System.out.print("Suara Kucing: ");
-        kucingKu.suara();
+        // Menampilkan informasi Mobil
+        System.out.println("INFORMASI MOBIL ");
+        System.out.println("Merek          : " + mobilSaya.merek);
+        System.out.println("Kecepatan Maks : " + mobilSaya.kecepatanMaks + " km/jam");
+        System.out.println("Jumlah Pintu   : " + mobilSaya.jumlahPintu);
 
-        System.out.println("\nNama Anjing : " + anjingKu.nama);
-        System.out.print("Suara Anjing: ");
-        anjingKu.suara();
+        System.out.println("\n INFORMASI MOTOR ");
+        System.out.println("Merek          : " + motorSaya.merek);
+        System.out.println("Kecepatan Maks : " + motorSaya.kecepatanMaks + " km/jam");
+        System.out.println("Jenis Motor    : " + motorSaya.jenisMotor);
     }
 }
