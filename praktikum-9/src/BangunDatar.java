@@ -1,21 +1,43 @@
-// superclass bangun datar
+// a.superclass bangun datar
 class BangunDatar {
+    protected String namaBangun;
+
+    public BangunDatar(String namaBangun){
+      this.namaBangun = namaBangun;
+    }
+
     public double  hitungLuas(){
           return 0;
     }
+    public double  hitungKeliling(){
+        return 0;
+    }
+
+    // c. method tampilkan info dalam superclass
+    public void tampilkanInfo() {
+        System.out.println("Nama Bangun : " + namaBangun);
+        System.out.println("Luas        : " + hitungLuas());
+        System.out.println("Keliling    : " + hitungKeliling());
+    }
 }
 
+// b buat sub-sub class
 //subcllass lingkaran
 class Lingkaran extends BangunDatar{
    private double radius;
 
-    public Lingkaran(double radius) {
-        this.radius = radius;
+    public Lingkaran(String namaBangun, double radius) {
+        super(namaBangun);
+        this.radius= radius;
     }
 
     @Override
-    public double hitungLuas() {
+        public double hitungLuas() {
         return Math.PI * radius * radius;
+    }
+    @Override
+        public double hitungKeliling() {
+        return  2 * Math.PI * radius;
     }
 }
 
@@ -23,37 +45,74 @@ class Lingkaran extends BangunDatar{
 class Persegi extends BangunDatar {
     private double sisi;
 
-    public Persegi(double sisi) {
-        this.sisi = sisi;
+    public Persegi(String namaBangun, double sisi) {
+        super(namaBangun);
+        this.sisi= sisi;
     }
 
     @Override
     public double hitungLuas() {
         return sisi * sisi;
     }
+    @Override
+    public double hitungKeliling() {
+        return 4 * sisi;
+    }
+}
+
+//class persegi panjang
+class PersegiPanjang extends BangunDatar {
+    private double panjang;
+    private double lebar;
+
+    public PersegiPanjang(String namaBangun, double panjang, double lebar) {
+        super(namaBangun);
+        this.panjang= panjang;
+        this.lebar = lebar;
+    }
+
+    @Override
+        public double hitungLuas(){
+        return panjang * lebar;
+    }
+    @Override
+       public double hitungKeliling(){
+       return 2 * (panjang + lebar);
+    }
 }
 
 
 
-class Main {
+class MainBangunDatar {
     public static void main(String[] args) {
-        // Membuat array bertipe BangunDatar berisi objek Lingkaran dan Persegi
-        BangunDatar[] daftarBangun = new BangunDatar[4];
-        daftarBangun[0] = new Lingkaran(7);   // Luas: ~153.94
-        daftarBangun[1] = new Persegi(5);     // Luas: 25.0
-        daftarBangun[2] = new Lingkaran(10);  // Luas: ~314.16
-        daftarBangun[3] = new Persegi(4);     // Luas: 16.0
-
+        // Membuat array
+        BangunDatar[] daftarBangun = {
+             new Lingkaran("Lingkaran A", 10),
+             new Lingkaran("Lingkaran B ", 8),
+             new Persegi("Persegi A", 5),
+             new Persegi("Persegi B", 7),
+             new PersegiPanjang("Persegi Panjang A ", 5, 3),
+             new PersegiPanjang("Persegi Pajang B", 14, 2)
+        };
         double totalLuas = 0;
+        double luasTerbesar = 0;
+        String namaTerbesar = "";
 
-        // Perulangan tunggal yang memanfaatkan dynamic binding (polimorfisme)
+        System.out.println("      INFORMASI KUMPULAN BANGUN DATAR ");
+
+        // Perulangan
         for (BangunDatar b : daftarBangun) {
-            double luas = b.hitungLuas(); // Panggilan method disesuaikan secara dinamis saat runtime
-            totalLuas += luas;
-            System.out.println("Luas " + b.getClass().getSimpleName() + ": " + luas);
+            b.tampilkanInfo();
+            double luasCurrent = b.hitungLuas();
+            totalLuas += luasCurrent;
+            if (luasCurrent > luasTerbesar) {
+                luasTerbesar = luasCurrent;
+                namaTerbesar = b.namaBangun;
+            }
+            System.out.println("----------------------------------------");
         }
-
-        System.out.println("----------------------------------------");
-        System.out.println("TOTAL luas seluruh bangun: " + totalLuas);
+        System.out.println();
+        System.out.println("Total Luas Seluruh Bangun : " + totalLuas);
+        System.out.println("Bangun dengan Luas Terbesar : " + namaTerbesar + " (Luas: " + luasTerbesar + ")");
     }
 }
