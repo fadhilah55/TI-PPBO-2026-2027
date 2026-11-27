@@ -4,6 +4,7 @@ public class HewanDemo {
                 new Kucing ( "Milo" ),
                 new Bebek("Donal"),
                 new Elang("Garuda"),
+                new Pinguin("Lulu")
         };
 
         for ( Hewan h : daftar ) {
