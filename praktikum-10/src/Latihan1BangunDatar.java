@@ -45,10 +45,7 @@ class PersegiA extends Latihan1BangunDatar {
         return sisi * sisi;
     }
 
-    @Override
-    public double hitungKeliling() {
-        return 4 * sisi;
-    }
+
 }
 
 // Subclass PersegiPanjang
